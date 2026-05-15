@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadoras de Pontuação para Remoção — IFSC</title>
+  <style>
+    :root {
+      --azul: #062a5b;
+      --azul-2: #0b3a78;
+      --verde: #006b45;
+      --cinza-fundo: #f3f6fa;
+      --superficie: #ffffff;
+      --texto: #0f2037;
+      --texto-suave: #526175;
+      --borda: #d7e0ea;
+      --raio: 14px;
+      --sombra: 0 6px 18px rgba(15, 32, 55, .08);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--cinza-fundo);
+      color: var(--texto);
+      line-height: 1.5
+    }
+
+    .topbar {
+      background: var(--azul);
+      color: #fff;
+      border-bottom: 5px solid var(--verde)
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      background: rgba(255, 255, 255, .08)
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.15;
+      margin: 0;
+      color: #fff
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      color: #dbeafe;
+      font-size: 15px
+    }
+
+    main.container {
+      padding-top: 34px;
+      padding-bottom: 34px
+    }
+
+    .intro {
+      background: #fff;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra);
+      padding: 24px;
+      margin-bottom: 20px
+    }
+
+    .intro h2 {
+      margin: 0 0 8px;
+      color: var(--azul);
+      font-size: 22px
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--texto-suave)
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 260px
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      background: #edf4ff;
+      color: var(--azul);
+      border: 1px solid #d6e6fb
+    }
+
+    .card h2 {
+      margin: 0;
+      color: var(--azul);
+      font-size: 22px
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--texto-suave)
+    }
+
+    .features {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--texto);
+      font-size: 14px
+    }
+
+    .features li {
+      margin: 4px 0
+    }
+
+    .actions {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      border: 1px solid var(--azul);
+      background: var(--azul);
+      color: #fff
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--azul)
+    }
+
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--borda);
+      color: var(--texto-suave);
+      font-size: 13px
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      padding-bottom: 18px
+    }
+
+    @media(max-width:780px) {
+      header .container {
+        display: block
+      }
+
+      .brand {
+        align-items: flex-start
+      }
+
+      .cards {
+        grid-template-columns: 1fr
+      }
+
+      h1 {
+        font-size: 25px
+      }
+
+      .container {
+        padding: 20px
+      }
+    }
+
+    @media print {
+      .topbar {
+        background: #fff !important;
+        color: #111827;
+        border-bottom: 1px solid #9ca3af
+      }
+
+      h1 {
+        color: #111827
+      }
+
+      .subtitle {
+        color: #374151
+      }
+
+      .logo {
+        display: none
+      }
+
+      .card,
+      .intro {
+        box-shadow: none;
+        break-inside: avoid
+      }
+
+      .btn {
+        display: none
+      }
+
+      .cards {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">📘</div>
+        <div>
+          <h1>Calculadoras de Pontuação para Remoção</h1>
+          <p class="subtitle">Sistema de apoio ao cálculo das etapas do processo de remoção do IFSC</p>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <h2>Informações</h2>
+      <p>Escolha a calculadora adequada ao perfil do processo. As páginas incluem resumo da pontuação, cálculo
+        automático das etapas e relatório de foco para alcançar a pontuação desejada.</p>
+    </section>
+    <section class="cards" aria-label="Escolha da calculadora">
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">👨‍🏫</div>
+        <h2>Calculadora Docente</h2>
+        <p>Indicada para processos de remoção docente, com primeira etapa, segunda etapa e critério específico de Língua
+          Brasileira de Sinais quando previsto.</p>
+        <ul class="features">
+          <li>Cálculo da primeira etapa.</li>
+          <li>Cálculo da segunda etapa.</li>
+          <li>Resumo geral da pontuação.</li>
+          <li>Critérios organizados por etapa.</li>
+          <li>Relatório de foco para ganho de pontuação.</li>
+          <li>Impressão ou salvamento em PDF.</li>
+        </ul>
+        <div class="actions"><a class="btn" href="calculadora_remocao_docente.html">Abrir calculadora docente</a></div>
+      </article>
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">🧑‍💼</div>
+        <h2>Calculadora TAE</h2>
+        <p>Indicada para processos de remoção de servidores técnico-administrativos, com primeira etapa, segunda etapa,
+          critérios próprios e pontuação
+          consolidada.</p>
+        <ul class="features">
+          <li>Cálculo da primeira etapa.</li>
+          <li>Cálculo da segunda etapa.</li>
+          <li>Resumo geral da pontuação.</li>
+          <li>Critérios organizados por etapa.</li>
+          <li>Relatório de foco para ganho de pontuação.</li>
+          <li>Impressão ou salvamento em PDF.</li>
+        </ul>
+        <div class="actions"><a class="btn" href="calculadora_remocao_tae.html">Abrir calculadora TAE</a></div>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <div class="container foot">
+      <span>Instituto Federal de Santa Catarina — Edinilson Vida.</span>
+      <span>Em caso de divergência, prevalecem o edital e os documentos oficiais.</span>
+    </div>
+  </footer>
+</body>
+
+</html>

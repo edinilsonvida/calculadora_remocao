@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Pontuação para Remoção — TAE</title>
+  <style>
+    :root {
+      --azul: #062a5b;
+      --azul-2: #0b3a78;
+      --verde: #006b45;
+      --verde-claro: #eaf6f0;
+      --cinza-fundo: #f3f6fa;
+      --superficie: #ffffff;
+      --texto: #0f2037;
+      --texto-suave: #526175;
+      --borda: #d7e0ea;
+      --raio: 14px;
+      --sombra: 0 6px 18px rgba(15, 32, 55, .08)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--cinza-fundo);
+      color: var(--texto);
+      line-height: 1.45
+    }
+
+    .page {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px
+    }
+
+    header {
+      background: var(--azul);
+      color: #fff;
+      padding: 24px 28px;
+      margin: -28px -28px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 16px
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      background: rgba(255, 255, 255, .08)
+    }
+
+    .eyebrow {
+      font-size: 14px;
+      color: #dbeafe;
+      font-weight: 500;
+      margin: 3px 0 0
+    }
+
+    h1 {
+      font-size: 28px;
+      margin: 0;
+      color: #fff;
+      line-height: 1.15
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    button,
+    .linkbtn {
+      border: 1px solid rgba(255, 255, 255, .45);
+      background: var(--azul-2);
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-block
+    }
+
+    button.secondary,
+    .linkbtn.secondary {
+      background: #fff;
+      color: var(--azul);
+      border-color: #fff
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px
+    }
+
+    .kpi {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      padding: 18px;
+      box-shadow: var(--sombra);
+      min-height: 132px
+    }
+
+    .kpi .label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--azul);
+      font-weight: 800;
+      margin-bottom: 10px
+    }
+
+    .kpi .value {
+      font-size: 34px;
+      font-weight: 850;
+      color: var(--verde);
+      margin-top: 2px;
+      line-height: 1.1
+    }
+
+    .kpi .hint {
+      font-size: 13px;
+      color: var(--texto-suave);
+      margin-top: 10px
+    }
+
+    .kpi input {
+      font-size: 20px;
+      padding: 11px 12px
+    }
+
+    .progress {
+      height: 10px;
+      background: #e7edf5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: var(--verde);
+      width: 0%
+    }
+
+    .section {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra);
+      margin-bottom: 18px;
+      overflow: hidden
+    }
+
+    .section-head {
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--borda);
+      background: var(--azul);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      color: #fff
+    }
+
+    .section-head h2 {
+      font-size: 18px;
+      margin: 0;
+      color: #fff;
+      line-height: 1.25
+    }
+
+    .badge {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      background: rgba(255, 255, 255, .13);
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 8px;
+      padding: 7px 10px;
+      white-space: nowrap
+    }
+
+    .section-body {
+      padding: 14px 22px
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(230px, .8fr) 120px;
+      gap: 16px;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--borda)
+    }
+
+    .item:last-child {
+      border-bottom: 0
+    }
+
+    .item-title {
+      font-weight: 760;
+      color: var(--texto);
+      margin-bottom: 4px
+    }
+
+    .item-desc {
+      font-size: 13px;
+      color: var(--texto-suave)
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--azul-2);
+      margin-top: 5px;
+      font-weight: 650
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid #c7d3e0;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--texto);
+      font-size: 14px
+    }
+
+    input:focus,
+    select:focus {
+      outline: 3px solid #dcecff;
+      border-color: var(--azul-2)
+    }
+
+    .score {
+      text-align: right;
+      font-weight: 850;
+      color: var(--verde);
+      font-size: 18px;
+      background: var(--verde-claro);
+      border: 1px solid #c9e6d8;
+      border-radius: 8px;
+      padding: 9px 10px
+    }
+
+    .score small {
+      display: block;
+      font-weight: 600;
+      color: var(--texto-suave);
+      font-size: 11px
+    }
+
+    .two-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px
+    }
+
+    .three-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px
+    }
+
+    .control-label {
+      font-size: 11px;
+      color: var(--texto-suave);
+      font-weight: 700;
+      margin-bottom: 4px
+    }
+
+    .report {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-top: 6px solid var(--verde);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra);
+      padding: 20px;
+      margin-top: 18px
+    }
+
+    .report h2 {
+      margin: 0 0 10px;
+      color: var(--azul);
+      font-size: 20px
+    }
+
+    .report-box {
+      border: 1px solid var(--borda);
+      background: #fbfcfe;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px
+    }
+
+    .recommendation {
+      display: grid;
+      grid-template-columns: 40px 1fr 130px;
+      gap: 12px;
+      align-items: start;
+      border-bottom: 1px solid var(--borda);
+      padding: 12px 0
+    }
+
+    .recommendation:last-child {
+      border-bottom: 0
+    }
+
+    .rank {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--azul);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px
+    }
+
+    .rec-title {
+      font-weight: 800;
+      color: var(--texto)
+    }
+
+    .rec-text {
+      font-size: 13px;
+      color: var(--texto-suave);
+      margin-top: 2px
+    }
+
+    .rec-points {
+      text-align: right;
+      font-weight: 800;
+      color: var(--verde)
+    }
+
+    .notice {
+      font-size: 13px;
+      color: var(--texto-suave);
+      margin-top: 8px
+    }
+
+    .section,
+    .kpi,
+    header,
+    .report,
+    .report-box,
+    .recommendation,
+    .item {
+      break-inside: avoid;
+      page-break-inside: avoid
+    }
+
+    .item-title,
+    .item-desc,
+    .item-meta,
+    .rec-title,
+    .rec-text,
+    .notice {
+      overflow-wrap: anywhere
+    }
+
+    footer {
+      font-size: 12px;
+      color: var(--texto-suave);
+      text-align: center;
+      margin: 18px 0 4px
+    }
+
+    .checkrow {
+      position: relative;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--texto);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 8px;
+    }
+
+    .checkrow input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .checkrow .checkmark {
+      width: 22px;
+      height: 22px;
+      border: 2px solid #9fb1c5;
+      border-radius: 6px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      transition: .15s ease;
+    }
+
+    .checkrow input[type="checkbox"]:checked+.checkmark {
+      background: var(--verde);
+      border-color: var(--verde);
+    }
+
+    .checkrow input[type="checkbox"]:checked+.checkmark::after {
+      content: "✓";
+    }
+
+    .checkrow:has(input[type="checkbox"]:focus-visible) {
+      outline: 3px solid #dcecff;
+      border-color: var(--azul-2)
+    }
+
+    .checkrow .checktext {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.25
+    }
+
+    .checkrow .checktext small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--texto-suave)
+    }
+
+    .checkrow+select {
+      margin-top: 8px
+    }
+
+    .homecards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px
+    }
+
+    .homecard {
+      background: #fff;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra);
+      padding: 22px
+    }
+
+    .homecard h2 {
+      margin: 0 0 8px;
+      color: var(--azul)
+    }
+
+    .homecard p {
+      color: var(--texto-suave)
+    }
+
+    @media(max-width:1100px) {
+      .summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .item {
+        grid-template-columns: 1fr
+      }
+
+      .score {
+        text-align: left
+      }
+
+      header {
+        display: block
+      }
+
+      .toolbar {
+        margin-top: 16px
+      }
+
+      .homecards {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:640px) {
+      .page {
+        padding: 16px
+      }
+
+      header {
+        margin: -16px -16px 18px;
+        padding: 20px
+      }
+
+      .summary {
+        grid-template-columns: 1fr
+      }
+
+      .two-controls {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm
+      }
+
+      * {
+        box-shadow: none !important;
+        text-shadow: none !important
+      }
+
+      html,
+      body {
+        background: #fff;
+        color: #111827;
+        font-size: 9.5pt;
+        line-height: 1.3
+      }
+
+      .page {
+        max-width: none;
+        padding: 0
+      }
+
+      header {
+        padding: 12px 14px;
+        margin: 0 0 8px;
+        background: #fff !important;
+        color: #111827 !important;
+        border: 1px solid #9ca3af;
+        display: block
+      }
+
+      h1 {
+        font-size: 17pt;
+        color: #111827 !important
+      }
+
+      .eyebrow {
+        color: #374151 !important
+      }
+
+      .logo {
+        display: none
+      }
+
+      .toolbar,
+      button,
+      .linkbtn {
+        display: none !important
+      }
+
+      .summary {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px;
+        margin-bottom: 8px
+      }
+
+      .kpi {
+        min-height: 0;
+        padding: 7px;
+        border-radius: 6px
+      }
+
+      .kpi .label {
+        font-size: 7.5pt;
+        margin-bottom: 3px;
+        color: #111827
+      }
+
+      .kpi .value {
+        font-size: 15pt;
+        color: #111827
+      }
+
+      .kpi .hint {
+        font-size: 7.5pt;
+        margin-top: 3px
+      }
+
+      .kpi input {
+        font-size: 10pt;
+        padding: 4px
+      }
+
+      .progress {
+        height: 5px;
+        margin-top: 4px
+      }
+
+      .section,
+      .report {
+        border-radius: 6px;
+        margin-bottom: 8px;
+        overflow: visible;
+        page-break-inside: auto
+      }
+
+      .section-head {
+        padding: 7px 9px;
+        background: #e5e7eb !important;
+        color: #111827 !important;
+        border-bottom: 1px solid #9ca3af
+      }
+
+      .section-head h2 {
+        font-size: 11pt;
+        color: #111827 !important
+      }
+
+      .badge {
+        font-size: 7.5pt;
+        color: #111827;
+        border-color: #9ca3af;
+        background: #fff
+      }
+
+      .section-body {
+        padding: 6px 9px
+      }
+
+      .item {
+        display: grid;
+        grid-template-columns: 1.6fr .7fr .5fr;
+        gap: 6px;
+        padding: 6px 0;
+        border-bottom: 1px solid #d1d5db;
+        break-inside: avoid;
+        page-break-inside: avoid
+      }
+
+      .item-desc,
+      .item-meta,
+      .notice {
+        font-size: 7.5pt
+      }
+
+      .item-title {
+        font-size: 8.5pt
+      }
+
+      input,
+      select {
+        border: 1px solid #9ca3af;
+        border-radius: 4px;
+        padding: 4px;
+        font-size: 8pt;
+        min-height: 22px
+      }
+
+      .control-label {
+        font-size: 7pt
+      }
+
+      .two-controls,
+      .three-controls {
+        gap: 4px
+      }
+
+      .score {
+        text-align: right;
+        font-size: 9pt;
+        margin-top: 0;
+        padding: 4px;
+        background: #fff;
+        border: 1px solid #9ca3af;
+        color: #111827
+      }
+
+      .score small {
+        font-size: 7pt
+      }
+
+      .report {
+        padding: 8px;
+        break-before: page;
+        page-break-before: always
+      }
+
+      .report h2 {
+        font-size: 12pt
+      }
+
+      .report-box {
+        padding: 8px;
+        margin-top: 6px
+      }
+
+      .recommendation {
+        grid-template-columns: 26px 1fr 50px;
+        gap: 6px;
+        padding: 6px 0
+      }
+
+      .rank {
+        width: 22px;
+        height: 22px;
+        font-size: 8pt
+      }
+
+      .rec-title {
+        font-size: 8.5pt
+      }
+
+      .rec-text {
+        font-size: 7.5pt
+      }
+
+      .rec-points {
+        font-size: 8pt
+      }
+
+      footer {
+        font-size: 7.5pt;
+        margin-top: 6px
+      }
+    }
+
+    /* Cabeçalho e rodapé institucionais compartilhados com a página inicial */
+    .topbar {
+      background: var(--azul);
+      color: #fff;
+      border-bottom: 5px solid var(--verde);
+      margin: 0;
+      padding: 0;
+      box-shadow: none
+    }
+
+    .topbar .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px
+    }
+
+    .topbar .logo {
+      width: 56px;
+      height: 56px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      background: rgba(255, 255, 255, .08);
+      flex: 0 0 auto
+    }
+
+    .topbar h1 {
+      font-size: 30px;
+      line-height: 1.15;
+      margin: 0;
+      color: #fff
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      color: #dbeafe;
+      font-size: 15px
+    }
+
+    .topbar .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 0;
+      justify-content: flex-end
+    }
+
+    .page {
+      padding-top: 28px
+    }
+
+    .site-footer {
+      background: #fff;
+      border-top: 1px solid var(--borda);
+      color: var(--texto-suave);
+      font-size: 13px;
+      margin: 0;
+      text-align: left
+    }
+
+    .site-footer .foot {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+
+    @media(max-width:780px) {
+      .topbar .container {
+        display: block;
+        padding: 20px
+      }
+
+      .brand {
+        align-items: flex-start
+      }
+
+      .topbar .toolbar {
+        margin-top: 16px;
+        justify-content: flex-start
+      }
+
+      .topbar h1 {
+        font-size: 25px
+      }
+    }
+
+
+    @media print {
+      .topbar {
+        background: #fff !important;
+        color: #111827 !important;
+        border-bottom: 1px solid #9ca3af !important
+      }
+
+      .topbar .container {
+        padding: 10px 0 !important;
+        display: block !important
+      }
+
+      .topbar h1 {
+        color: #111827 !important;
+        font-size: 17pt !important
+      }
+
+      .subtitle {
+        color: #374151 !important
+      }
+
+      .topbar .logo {
+        display: none !important
+      }
+
+      .site-footer {
+        background: #fff !important;
+        border-top: 1px solid #9ca3af !important;
+        font-size: 7.5pt !important
+      }
+
+      .site-footer .foot {
+        padding: 6px 0 !important;
+        display: block !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">📘</div>
+        <div>
+          <h1>Pontuação — TAE</h1>
+          <p class="subtitle">Instrução Normativa 24/2025 — Regulamenta a Movimentação de Servidores do IFSC</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <a class="linkbtn secondary" href="index.html">Página inicial</a>
+        <button onclick="window.print()">Imprimir ou salvar em PDF</button>
+        <button class="secondary" onclick="resetAll()">Limpar preenchimento</button>
+      </div>
+    </div>
+  </header>
+  <div class="page">
+    <div class="summary">
+      <div class="kpi">
+        <div class="label">Pontuação desejada</div><input id="goal" type="number" min="0" max="220" value="220"
+          oninput="calc()">
+        <div class="hint">Informe a meta final.</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Primeira etapa</div>
+        <div class="value" id="total1">0</div>
+        <div class="hint">Máximo 100 pontos</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Segunda etapa</div>
+        <div class="value" id="total2">0</div>
+        <div class="hint" id="max2txt">Máximo 100 pontos</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Total geral</div>
+        <div class="value" id="grandTotal">0</div>
+        <div class="progress"><span id="bar"></span></div>
+        <div class="hint"><span id="pct">0%</span> da meta</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Faltam para a meta</div>
+        <div class="value" id="gap">0</div>
+        <div class="hint" id="statusText">Pontuação ainda necessária.</div>
+      </div>
+    </div>
+    <section class="section">
+      <div class="section-head">
+        <h2>Primeira Etapa — Análise da Vida Funcional</h2>
+        <span class="badge">Máximo 100 pontos</span>
+      </div>
+      <div class="section-body" id="etapa1"></div>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2>Segunda Etapa — I. Experiência</h2><span class="badge">Máximo 40 pontos</span>
+      </div>
+      <div class="section-body">
+        <div class="item">
+          <div>
+            <div class="item-title">A — Experiência na área de atuação da vaga pretendida</div>
+            <div class="item-desc">Pontuação atribuída pela banca.</div>
+            <div class="item-meta">Até 20 pontos</div>
+          </div><input id="tae-ia" type="number" min="0" max="20" value="0" oninput="calc()">
+          <div class="score" id="pts-tae-ia">0<small> de 20 pontos</small></div>
+        </div>
+        <div class="item">
+          <div>
+            <div class="item-title">B — Experiência em área correlata de atuação da vaga pretendida</div>
+            <div class="item-desc">Pontuação atribuída pela banca.</div>
+            <div class="item-meta">Até 10 pontos</div>
+          </div><input id="tae-ib" type="number" min="0" max="10" value="0" oninput="calc()">
+          <div class="score" id="pts-tae-ib">0<small> de 10 pontos</small></div>
+        </div>
+        <div class="item">
+          <div>
+            <div class="item-title">C — Formação complementar na área de atuação da vaga pretendida</div>
+            <div class="item-desc">Pontuação atribuída pela banca.</div>
+            <div class="item-meta">Até 10 pontos</div>
+          </div><input id="tae-ic" type="number" min="0" max="10" value="0" oninput="calc()">
+          <div class="score" id="pts-tae-ic">0<small> de 10 pontos</small></div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2>Segunda Etapa — II. Rotinas do Setor de Atuação da Vaga Pretendida</h2><span class="badge">Máximo 22
+          pontos</span>
+      </div>
+      <div class="section-body">
+        <div class="item">
+          <div>
+            <div class="item-title">Domínio das rotinas do setor</div>
+            <div class="item-desc">A: tem domínio da rotina, de 15 até 22 pontos. B: conhece a rotina, de 1 até 14
+              pontos. C: desconhece, 0 ponto.</div>
+            <div class="item-meta">Máximo 22 pontos</div>
+          </div>
+          <div class="two-controls">
+            <div>
+              <div class="control-label">Nível</div><select id="tae-ii-nivel" onchange="ajustaFaixa('tae-ii');calc()">
+                <option value="0">C — Desconhece</option>
+                <option value="14">B — Conhece a rotina</option>
+                <option value="22">A — Tem domínio da rotina</option>
+              </select>
+            </div>
+            <div>
+              <div class="control-label">Pontuação</div><input id="tae-ii" type="number" min="0" max="22" value="0"
+                oninput="calc()">
+            </div>
+          </div>
+          <div class="score" id="pts-tae-ii">0<small> de 22 pontos</small></div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2>Segunda Etapa — III. Conhecimento das Ferramentas Utilizadas no Setor</h2><span class="badge">Máximo 22
+          pontos</span>
+      </div>
+      <div class="section-body">
+        <div class="item">
+          <div>
+            <div class="item-title">Domínio das ferramentas utilizadas</div>
+            <div class="item-desc">A: domina plenamente as ferramentas, de 15 até 22 pontos. B: domina parcialmente, de
+              1 até 14 pontos. C: desconhece, 0 ponto.</div>
+            <div class="item-meta">Máximo 22 pontos</div>
+          </div>
+          <div class="two-controls">
+            <div>
+              <div class="control-label">Nível</div><select id="tae-iii-nivel" onchange="ajustaFaixa('tae-iii');calc()">
+                <option value="0">C — Desconhece as ferramentas</option>
+                <option value="14">B — Domina parcialmente as ferramentas</option>
+                <option value="22">A — Domina plenamente as ferramentas</option>
+              </select>
+            </div>
+            <div>
+              <div class="control-label">Pontuação</div><input id="tae-iii" type="number" min="0" max="22" value="0"
+                oninput="calc()">
+            </div>
+          </div>
+          <div class="score" id="pts-tae-iii">0<small> de 22 pontos</small></div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2>Segunda Etapa — IV. Atividades de Fomento</h2><span class="badge">Máximo 6 pontos</span>
+      </div>
+      <div class="section-body">
+        <div class="item">
+          <div>
+            <div class="item-title">A — Participação em projeto de pesquisa</div>
+            <div class="item-desc">1 ponto por projeto em andamento no presente momento.</div>
+            <div class="item-meta">Até 2 pontos</div>
+          </div><input id="tae-iva" type="number" min="0" value="0" oninput="calc()">
+          <div class="score" id="pts-tae-iva">0<small> de 2 pontos</small></div>
+        </div>
+        <div class="item">
+          <div>
+            <div class="item-title">B — Participação em projeto ou ação de extensão</div>
+            <div class="item-desc">1 ponto por projeto ou ação em andamento no presente momento.</div>
+            <div class="item-meta">Até 2 pontos</div>
+          </div><input id="tae-ivb" type="number" min="0" value="0" oninput="calc()">
+          <div class="score" id="pts-tae-ivb">0<small> de 2 pontos</small></div>
+        </div>
+        <div class="item">
+          <div>
+            <div class="item-title">C — Participação em evento científico ou de extensão</div>
+            <div class="item-desc">1 ponto por evento no último ano.</div>
+            <div class="item-meta">Até 2 pontos</div>
+          </div><input id="tae-ivc" type="number" min="0" value="0" oninput="calc()">
+          <div class="score" id="pts-tae-ivc">0<small> de 2 pontos</small></div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2>Segunda Etapa — V. Titulação Acadêmica Relacionada à Área de Atuação da Vaga</h2><span class="badge">Máximo
+          10 pontos</span>
+      </div>
+      <div class="section-body">
+        <div class="item">
+          <div>
+            <div class="item-title">Maior titulação acadêmica relacionada</div>
+            <div class="item-desc">Pontuar apenas uma opção.</div>
+            <div class="item-meta">Bacharelado/Tecnólogo/Licenciatura: 1; Especialista: 4; Mestre: 7; Doutor: 10</div>
+          </div><select id="tae-v" onchange="calc()">
+            <option value="0">Selecionar</option>
+            <option value="1">Bacharelado, Tecnólogo ou Licenciatura — 1 ponto</option>
+            <option value="4">Especialista — 4 pontos</option>
+            <option value="7">Mestre — 7 pontos</option>
+            <option value="10">Doutor — 10 pontos</option>
+          </select>
+          <div class="score" id="pts-tae-v">0<small> de 10 pontos</small></div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head">
+        <h2>Segunda Etapa — VI. Domínio da Língua Brasileira de Sinais</h2><span class="badge">Critério específico — até
+          20 pontos</span>
+      </div>
+      <div class="section-body">
+        <div class="item">
+          <div>
+            <div class="item-title">Aplicar critério de Língua Brasileira de Sinais</div>
+            <div class="item-desc">Critério válido apenas para vagas ofertadas pelo Câmpus Palhoça Bilíngue. Quando
+              marcado, a pontuação máxima da segunda etapa passa de 100 para 120 pontos.</div>
+            <div class="item-meta">Máximo 20 pontos</div>
+          </div>
+          <div><label class="checkrow" for="tae-libras-aplica"><input type="checkbox" id="tae-libras-aplica"
+                onchange="calc()"><span class="checkmark" aria-hidden="true"></span><span
+                class="checktext"><span>Aplicar este critério</span><small>Marque apenas para vagas do Câmpus Palhoça
+                  Bilíngue, quando previsto no edital.</small></span></label><select id="tae-vi" onchange="calc()">
+              <option value="0">Não domina Língua Brasileira de Sinais — 0 ponto</option>
+              <option value="10">Conhecimento básico — 10 pontos</option>
+              <option value="15">Conhecimento intermediário — 15 pontos</option>
+              <option value="20">Conhecimento avançado — 20 pontos</option>
+            </select></div>
+          <div class="score" id="pts-tae-vi">0<small> de 20 pontos</small></div>
+        </div>
+      </div>
+    </section>
+    <section class="report">
+      <h2>Relatório de Foco para Atingir a Pontuação Desejada</h2>
+      <p class="notice">O relatório prioriza os critérios com maior potencial de ganho restante. Em critérios vinculados
+        a tempo, distância, histórico ou edital, a recomendação deve ser interpretada como diagnóstico, não como
+        garantia de acréscimo imediato.</p>
+      <div class="report-box" id="reportSummary"></div>
+      <div class="report-box" id="recommendations"></div>
+    </section>
+  </div>
+  <footer class="site-footer">
+    <div class="foot"><span>Instituto Federal de Santa Catarina — Edinilson Vida.</span><span>Em caso de divergência,
+        prevalecem o edital e os documentos oficiais.</span></div>
+  </footer>
+  <script>
+    const etapa1Items = [{ id: 'e1-i', item: 'I', label: 'Atividades representativas no IFSC', desc: 'Conselho Superior, Colegiado de Ensino, Pesquisa e Extensão, colegiado do câmpus, colegiado de curso, Comissão Própria de Avaliação, Comissão Permanente de Pessoal Docente, Comissão Interna de Supervisão. Membros natos e suplentes de órgão colegiado não pontuam neste critério.', unit: 'meses', weight: 0.139, max: 10, formula: 'Valor × 0,139, limitado a 10' }, { id: 'e1-ii', item: 'II', label: 'Fiscalização, laboratório, comissões, núcleos, comitês ou grupo de trabalho', desc: 'Fiscalização de contratos, chefia de laboratório, participação em comissões, núcleos, comitês, grupo de trabalho ou encargos sem função gratificada no câmpus/Reitoria nos últimos 6 anos.', unit: 'meses', weight: 0.139, max: 10, formula: 'Valor × 0,139, limitado a 10' }, { id: 'e1-iii', item: 'III', label: 'Cargo de chefia no IFSC', desc: 'Direção, chefia de departamento, coordenação com função gratificada/função de coordenação de curso e portarias de substituição nos últimos 6 anos.', unit: 'meses', weight: 0.139, max: 10, formula: 'Valor × 0,139, limitado a 10' }, { id: 'e1-iv', item: 'IV', label: 'Tempo de serviço no IFSC', desc: 'Período de atuação no atual cargo efetivo no IFSC, considerando os últimos 10 anos.', unit: 'meses', weight: 0.334, max: 40, formula: 'Valor × 0,334, limitado a 40' }, { id: 'e1-v', item: 'V', label: 'Tempo de exercício na unidade de origem', desc: 'Tempo de exercício na unidade de origem referente ao atual cargo efetivo no IFSC.', unit: 'meses', max: 15, divisor: 72, formula: '(meses ÷ 72) × 15, limitado a 15' }, { id: 'e1-vi', item: 'VI', label: 'Distância entre unidade de origem e destino', desc: 'Distância em quilômetros conforme Anexo VIII.', unit: 'quilômetros', max: 15, divisor: 698, formula: '(Quilômetros ÷ 698) × 15, limitado a 15' }];
+    function buildEtapa1() { const wrap = document.getElementById('etapa1'); wrap.innerHTML = etapa1Items.map(x => `<div class="item"><div><div class="item-title">${x.item} — ${x.label}</div><div class="item-desc">${x.desc}</div><div class="item-meta">${x.formula} • Máximo ${x.max} pontos</div></div><div><div class="control-label">${x.unit}</div><input type="number" min="0" value="0" id="${x.id}" oninput="calc()"></div><div class="score" id="pts-${x.id}">0<small> de ${x.max} pontos</small></div></div>`).join('') }
+    const $ = id => document.getElementById(id); const num = id => Math.max(0, parseFloat($(id)?.value || 0) || 0); const clamp = (v, m) => Math.min(v, m); const fmt = n => Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/, ''); const scoreHTML = (v, m) => `${fmt(v)}<small> de ${m} pontos</small>`; function setScore(id, val, max) { $(id).innerHTML = scoreHTML(val, max) }
+    function etapa1Score(x) { const val = num(x.id); if (x.weight) return clamp(val * x.weight, x.max); return clamp((val / x.divisor) * x.max, x.max) }
+    function ajustaFaixa(prefix) { const nivel = $(prefix + '-nivel').value; const inp = $(prefix); if (nivel === '0') inp.value = 0; else if (nivel === '14' && (num(prefix) < 1 || num(prefix) > 14)) inp.value = 14; else if (nivel === '22' && (num(prefix) < 15 || num(prefix) > 22)) inp.value = 22; }
+    function calc() {
+      const e1Scores = etapa1Items.map(x => ({ ...x, points: etapa1Score(x), remaining: x.max - etapa1Score(x) })); const total1 = e1Scores.reduce((a, b) => a + b.points, 0); e1Scores.forEach(x => setScore('pts-' + x.id, x.points, x.max));
+      let ia = clamp(num('tae-ia'), 20), ib = clamp(num('tae-ib'), 10), ic = clamp(num('tae-ic'), 10); let i = clamp(ia + ib + ic, 40);
+      let ii = clamp(num('tae-ii'), 22); if ($('tae-ii-nivel').value === '0') ii = 0; if ($('tae-ii-nivel').value === '14') ii = clamp(ii, 14); if ($('tae-ii-nivel').value === '22') ii = Math.min(Math.max(ii, 15), 22);
+      let iii = clamp(num('tae-iii'), 22); if ($('tae-iii-nivel').value === '0') iii = 0; if ($('tae-iii-nivel').value === '14') iii = clamp(iii, 14); if ($('tae-iii-nivel').value === '22') iii = Math.min(Math.max(iii, 15), 22);
+      let iva = clamp(num('tae-iva'), 2), ivb = clamp(num('tae-ivb'), 2), ivc = clamp(num('tae-ivc'), 2), iv = iva + ivb + ivc; let v = parseFloat($('tae-v').value) || 0; let aplica = $('tae-libras-aplica').checked; let vi = aplica ? (parseFloat($('tae-vi').value) || 0) : 0; let max2 = aplica ? 120 : 100; let total2 = clamp(i + ii + iii + iv + v + vi, max2); let grand = total1 + total2; let goal = Math.max(0, parseFloat($('goal').value) || 0); let gap = Math.max(0, goal - grand); let pct = goal > 0 ? Math.min(100, Math.round(grand / goal * 100)) : 0;
+      setScore('pts-tae-ia', ia, 20); setScore('pts-tae-ib', ib, 10); setScore('pts-tae-ic', ic, 10); setScore('pts-tae-ii', ii, 22); setScore('pts-tae-iii', iii, 22); setScore('pts-tae-iva', iva, 2); setScore('pts-tae-ivb', ivb, 2); setScore('pts-tae-ivc', ivc, 2); setScore('pts-tae-v', v, 10); setScore('pts-tae-vi', vi, 20); $('max2txt').textContent = 'Máximo ' + max2 + ' pontos'; $('total1').textContent = fmt(total1); $('total2').textContent = fmt(total2); $('grandTotal').textContent = fmt(grand); $('gap').textContent = fmt(gap); $('pct').textContent = pct + '%'; $('bar').style.width = pct + '%'; $('statusText').textContent = gap === 0 ? 'Meta atingida ou superada.' : 'Pontuação ainda necessária.';
+      buildReport({ total1, total2, grand, goal, gap, e1Scores, items2: [{ name: 'Experiência na área da vaga', points: ia, max: 20, focus: 'organizar comprovações de experiência diretamente relacionadas à vaga' }, { name: 'Experiência em área correlata', points: ib, max: 10, focus: 'documentar experiências correlatas às atribuições da vaga' }, { name: 'Formação complementar', points: ic, max: 10, focus: 'reunir certificados de formação complementar aderente à área' }, { name: 'Rotinas do setor', points: ii, max: 22, focus: 'aprofundar o conhecimento das rotinas do setor pretendido' }, { name: 'Ferramentas do setor', points: iii, max: 22, focus: 'desenvolver domínio das ferramentas utilizadas no setor' }, { name: 'Projeto de pesquisa', points: iva, max: 2, focus: 'participar de projeto de pesquisa em andamento' }, { name: 'Projeto ou ação de extensão', points: ivb, max: 2, focus: 'participar de projeto ou ação de extensão em andamento' }, { name: 'Evento científico ou de extensão', points: ivc, max: 2, focus: 'participar de evento científico ou de extensão no último ano' }, { name: 'Titulação acadêmica relacionada', points: v, max: 10, focus: 'apresentar a maior titulação relacionada à área da vaga' }, { name: 'Língua Brasileira de Sinais', points: vi, max: aplica ? 20 : 0, focus: 'desenvolver domínio em Língua Brasileira de Sinais quando o critério for aplicável' }] });
+    }
+    function buildReport(data) { const status = data.gap === 0 ? `A pontuação desejada foi atingida. Total geral: <strong>${fmt(data.grand)}</strong> pontos.` : `Para atingir <strong>${fmt(data.goal)}</strong> pontos, ainda faltam <strong>${fmt(data.gap)}</strong> pontos.`; $('reportSummary').innerHTML = `<div><strong>Síntese:</strong> ${status}</div><div class="notice">Composição atual: Primeira etapa = ${fmt(data.total1)} pontos; Segunda etapa = ${fmt(data.total2)} pontos; Total geral = ${fmt(data.grand)} pontos.</div>`; const recs1 = data.e1Scores.map(x => ({ name: `Primeira etapa — ${x.item}: ${x.label}`, remaining: x.remaining, text: `Potencial restante de ${fmt(x.remaining)} ponto(s). Verifique documentos e períodos elegíveis: ${x.formula}.` })); const recs2 = data.items2.filter(x => x.max > 0).map(x => ({ name: `Segunda etapa — ${x.name}`, remaining: Math.max(0, x.max - x.points), text: `Potencial restante de ${fmt(Math.max(0, x.max - x.points))} ponto(s). Foco sugerido: ${x.focus}.` })); const ranked = recs1.concat(recs2).filter(x => x.remaining > .001).sort((a, b) => b.remaining - a.remaining).slice(0, 8); if (data.gap === 0) { $('recommendations').innerHTML = `<strong>Foco sugerido:</strong><p class="notice">Como a meta foi atingida, mantenha a documentação comprobatória organizada e revise se todos os critérios foram preenchidos com evidências válidas.</p>`; return } $('recommendations').innerHTML = `<strong>Prioridades de melhoria</strong>${ranked.map((r, i) => `<div class="recommendation"><div class="rank">${i + 1}</div><div><div class="rec-title">${r.name}</div><div class="rec-text">${r.text}</div></div><div class="rec-points">+${fmt(r.remaining)}</div></div>`).join('')}`; }
+    function resetAll() { document.querySelectorAll('input[type="number"]').forEach(el => { if (el.id !== 'goal') el.value = 0 }); document.querySelectorAll('select').forEach(el => el.selectedIndex = 0); $('tae-libras-aplica').checked = false; calc(); } buildEtapa1(); calc();
+  </script>
+</body>
+
+</html>
